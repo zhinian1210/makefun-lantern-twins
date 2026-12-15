@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Twins — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div id="brand">
+      <h1>Lantern Twins</h1>
+      <p id="tagline">Two pictures, almost twins. Spot every difference.</p>
+    </div>
+    <div id="hud">
+      <div class="stat" id="stat-remaining">
+        <span class="stat-label">Still to find</span>
+        <span class="stat-value" id="remaining">7</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Found</span>
+        <span class="stat-value" id="found">0 / 7</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Score</span>
+        <span class="stat-value" id="score">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Time</span>
+        <span class="stat-value" id="time">0:00</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Hints</span>
+        <span class="stat-value" id="hints">3</span>
+      </div>
+    </div>
+  </header>
+
+  <section id="scene-bar">
+    <div id="scene-tabs" role="tablist" aria-label="Scenes"></div>
+    <p id="scene-tagline"></p>
+    <div id="dots" aria-label="Progress"></div>
+  </section>
+
+  <section id="panels">
+    <figure class="panel">
+      <figcaption>Original</figcaption>
+      <canvas id="panel-left" width="560" height="420"></canvas>
+    </figure>
+    <div id="versus" aria-hidden="true">vs</div>
+    <figure class="panel">
+      <figcaption>The twin</figcaption>
+      <canvas id="panel-right" width="560" height="420"></canvas>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <h2 id="overlay-title">Scene complete!</h2>
+        <p id="overlay-stars" aria-label="Stars"></p>
+        <p id="overlay-text"></p>
+        <button id="overlay-next" type="button">Next scene</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="controls">
+    <button id="btn-hint" type="button">Hint (H) −30</button>
+    <button id="btn-restart" type="button">Restart scene (R)</button>
+    <button id="btn-next" type="button">Next scene (N)</button>
+    <button id="btn-mute" type="button">Sound on (M)</button>
+    <p id="message" role="status">Click a difference in either picture to ring it in gold.</p>
+  </section>
+
+  <footer id="help">
+    <p><strong>How to play:</strong> click a difference in <em>either</em> picture — a find rings it in gold in both,
+    +100 points. A wrong click costs 25 points and 5 seconds. Three hints per scene pulse where to look.
+    Finish fast for a time bonus and up to three stars; score carries across all three scenes.</p>
+    <p><strong>Keyboard:</strong> arrow keys move the targeting ring, Enter/Space marks, H hint, R restart, N next scene, M mute.</p>
+  </footer>
+  <p id="selftest" hidden></p>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>

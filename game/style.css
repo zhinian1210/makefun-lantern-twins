@@ -1,0 +1,82 @@
+/* Lantern Twins — deep-indigo stage, gold rings, readable at a glance. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  background: radial-gradient(1200px 700px at 50% -10%, #2e2a63 0%, #191736 55%, #100e28 100%);
+  color: #f2ecdc;
+  min-height: 100vh;
+}
+#app { max-width: 1220px; margin: 0 auto; padding: 18px 22px 26px; }
+#topbar { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+#brand h1 {
+  margin: 0; font-size: 40px; letter-spacing: 0.5px; line-height: 1;
+  background: linear-gradient(90deg, #ffd76a, #ff9e6e 55%, #ff7a9e);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+#tagline { margin: 6px 0 0; color: #c9c2e8; font-size: 15px; }
+#hud { display: flex; gap: 10px; }
+.stat {
+  background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px; padding: 8px 16px; text-align: center; min-width: 86px;
+}
+.stat-label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 1.4px; color: #b8b0dd; }
+.stat-value { display: block; font-size: 26px; font-weight: 700; line-height: 1.15; }
+#stat-remaining { background: linear-gradient(160deg, #ffd76a, #f2a65a); border-color: #ffd76a; }
+#stat-remaining .stat-label { color: #6e4a1e; }
+#stat-remaining .stat-value { color: #3a2a10; font-size: 34px; }
+#scene-bar { display: flex; align-items: center; gap: 18px; margin: 16px 0 10px; flex-wrap: wrap; }
+#scene-tabs { display: flex; gap: 8px; }
+#scene-tabs button {
+  font: inherit; font-weight: 600; cursor: pointer; color: #d8d2f2;
+  background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px; padding: 7px 16px;
+}
+#scene-tabs button.active { background: #ffd76a; color: #3a2a10; border-color: #ffd76a; }
+#scene-tagline { margin: 0; color: #c9c2e8; font-size: 14px; flex: 1; }
+#dots { display: flex; gap: 6px; }
+#dots span { width: 13px; height: 13px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.35); }
+#dots span.found { background: #ffd76a; border-color: #ffd76a; box-shadow: 0 0 8px rgba(255, 215, 106, 0.8); }
+#panels { position: relative; display: flex; gap: 14px; align-items: stretch; justify-content: center; }
+.panel { margin: 0; flex: 1; max-width: 560px; }
+.panel figcaption {
+  text-align: center; font-size: 12px; text-transform: uppercase; letter-spacing: 2.4px;
+  color: #b8b0dd; padding: 0 0 6px;
+}
+.panel canvas {
+  width: 100%; height: auto; display: block; border-radius: 16px; cursor: crosshair;
+  border: 3px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+}
+#versus {
+  align-self: center; font-weight: 800; font-style: italic; color: #ffd76a; font-size: 20px;
+  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 215, 106, 0.4);
+  border-radius: 50%; width: 44px; height: 44px; display: grid; place-items: center; flex: none;
+}
+#overlay {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: rgba(16, 14, 40, 0.45); border-radius: 16px;
+}
+#overlay[hidden] { display: none; }
+#overlay-card {
+  background: linear-gradient(170deg, #fff8e6, #ffe9bd); color: #3a2a10; text-align: center;
+  border-radius: 20px; padding: 26px 44px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+#overlay-card h2 { margin: 0 0 4px; font-size: 32px; }
+#overlay-stars { margin: 2px 0; font-size: 38px; color: #f2a65a; letter-spacing: 6px; }
+#overlay-text { margin: 6px 0 16px; font-size: 16px; }
+#controls { display: flex; gap: 10px; align-items: center; margin-top: 16px; flex-wrap: wrap; }
+#controls button, #overlay-next {
+  font: inherit; font-weight: 700; cursor: pointer; border-radius: 999px; padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.09); color: #f2ecdc; border: 1px solid rgba(255, 255, 255, 0.22);
+}
+#controls button:hover, #overlay-next:hover { background: rgba(255, 215, 106, 0.25); }
+#overlay-next { background: #3a2a10; color: #ffd76a; border-color: #3a2a10; }
+#message { margin: 0 0 0 8px; color: #ffd76a; font-size: 15px; font-weight: 600; flex: 1; min-width: 240px; }
+#help { margin-top: 14px; color: #a79fd0; font-size: 13.5px; line-height: 1.55; }
+#help p { margin: 4px 0; }
+#selftest { font-family: ui-monospace, monospace; background: #0c2a18; color: #9fe8b4; padding: 12px; border-radius: 10px; }
+@media (max-width: 900px) {
+  #panels { flex-direction: column; align-items: center; }
+  #versus { transform: rotate(90deg); }
+}
