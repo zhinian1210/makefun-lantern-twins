@@ -164,11 +164,13 @@ function guess(nx, ny, panel) {
   if (hit) {
     state.found.add(hit.id);
     state.combo += 1;
-    state.score += 100;
+    const comboBonus = Math.min(state.combo - 1, 5) * 10;
+    state.score += 100 + comboBonus;
     if (state.hintId === hit.id) state.hintId = null;
     sound.found(state.combo);
     const left = scene().differences.length - state.found.size;
-    message(left === 0 ? `Found: ${hit.label}.` : `Found: ${hit.label}. ${left} still to find.`);
+    const streak = comboBonus ? ` Streak bonus +${comboBonus}!` : "";
+    message(left === 0 ? `Found: ${hit.label}.${streak}` : `Found: ${hit.label}.${streak} ${left} still to find.`);
     render(); syncHud();
     if (left === 0) finishScene();
   } else {
